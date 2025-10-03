@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do List - Gen Z Style 🔥</title>
+    
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <h1>✨ My Daily Tasks ✨</h1>
+        <p>Organize your day! Stay productive and Be Happy</p>
+    </header>
+
+    <!-- Container Utama -->
+    <div class="container">
+        <!-- Main Content dengan 3 form cards -->
+        <main>
+            <!-- SECTION 1: Input To Do List -->
+            <section class="form-card" aria-labelledby="add-task-heading">
+                <div class="card-header">
+                    <span class="card-icon" aria-hidden="true">📝</span>
+                    <h2 class="card-title" id="add-task-heading">Add New Task</h2>
+                </div>
+
+                <form id="addTaskForm">
+                    <!-- Input untuk nama kegiatan -->
+                    <section class="form-group">
+                        <label class="form-label" for="taskName">📌 Task Name</label>
+                        <input 
+                            type="text" 
+                            class="form-input" 
+                            id="taskName" 
+                            placeholder="ex. Belajar Web Development"
+                            required
+                        >
+                    </section>
+
+                    <!-- Input untuk waktu dan tanggal -->
+                    <div class="form-group">
+                        <label class="form-label">⏰ Time & Date</label>
+                        <section class="datetime-group">
+                            <!-- Select untuk jam (kelipatan 1 jam) -->
+                            <select class="form-select" id="taskTime" required aria-label="Pilih jam">
+                                <option value="">Pilih Jam</option>
+                                <option value="00:00">00:00</option>
+                                <option value="01:00">01:00</option>
+                                <option value="02:00">02:00</option>
+                                <option value="03:00">03:00</option>
+                                <option value="04:00">04:00</option>
+                                <option value="05:00">05:00</option>
+                                <option value="06:00">06:00</option>
+                                <option value="07:00">07:00</option>
+                                <option value="08:00">08:00</option>
+                                <option value="09:00">09:00</option>
+                                <option value="10:00">10:00</option>
+                                <option value="11:00">11:00</option>
+                                <option value="12:00">12:00</option>
+                                <option value="13:00">13:00</option>
+                                <option value="14:00">14:00</option>
+                                <option value="15:00">15:00</option>
+                                <option value="16:00">16:00</option>
+                                <option value="17:00">17:00</option>
+                                <option value="18:00">18:00</option>
+                                <option value="19:00">19:00</option>
+                                <option value="20:00">20:00</option>
+                                <option value="21:00">21:00</option>
+                                <option value="22:00">22:00</option>
+                                <option value="23:00">23:00</option>
+                            </select>
+
+                            <!-- Input untuk tanggal -->
+                            <input 
+                                type="date" 
+                                class="form-input" 
+                                id="taskDate" 
+                                required
+                                aria-label="Pilih tanggal"
+                            >
+                        </section>
+                    </div>
+
+                    <!-- Input untuk hari (readonly, auto-filled) -->
+                    <section class="form-group">
+                        <label class="form-label" for="taskDay">📅 Day</label>
+                        <input 
+                            type="text" 
+                            class="form-input" 
+                            id="taskDay" 
+                            placeholder="Akan terisi otomatis"
+                            readonly
+                            required
+                        >
+                    </section>
+
+                    <!-- Button submit -->
+                    <div>
+                        <button type="submit" class="btn btn-primary">
+                            ➕ Add Task
+                        </button>
+                    </div>
+
+                    <!-- 🔽 Notes kecil -->
+                    <small class="notes">
+                        * tidak bisa memilih waktu yang sama di hari yang sama.
+                    </small>
+                </form>
+            </section>
+
+            <!-- SECTION 2: Kegiatan Aktif -->
+            <div class="form-card">
+                <section aria-labelledby="active-tasks-heading">
+                    <div class="card-header">
+                        <span class="card-icon" aria-hidden="true">🔥</span>
+                        <h2 class="card-title" id="active-tasks-heading">Active Tasks</h2>
+                        <span class="badge" id="activeBadge" aria-label="Jumlah active tasks">0</span>
+                    </div>
+
+                    <!-- List untuk menampilkan kegiatan aktif -->
+                    <div class="task-list" id="activeTaskList" aria-live="polite">
+                        <section class="empty-state">
+                            <div class="empty-icon" aria-hidden="true">💪</div>
+                            <p class="empty-text">No active tasks yet!<br>Let's get productive!</p>
+                        </section>
+                    </div>
+                </section>
+            </div>
+
+            <!-- SECTION 3: Kegiatan Selesai -->
+            <section class="form-card" aria-labelledby="completed-tasks-heading">
+                <div class="card-header">
+                    <span class="card-icon" aria-hidden="true">✅</span>
+                    <h2 class="card-title" id="completed-tasks-heading">Completed Tasks</h2>
+                    <span class="badge" id="completedBadge" aria-label="Jumlah completed tasks">0</span>
+                </div>
+
+            <!-- Filter Hari -->
+                <div class="form-group">
+                    <label class="form-label" for="filterDay">🔍 Filter by Day</label>
+                    <select id="filterDay" class="form-select">
+                        <option value="all">Semua Hari</option>
+                        <option value="Senin">Senin</option>
+                        <option value="Selasa">Selasa</option>
+                        <option value="Rabu">Rabu</option>
+                        <option value="Kamis">Kamis</option>
+                        <option value="Jumat">Jumat</option>
+                        <option value="Sabtu">Sabtu</option>
+                        <option value="Minggu">Minggu</option>
+                    </select>
+                </div>
+
+                <!-- List untuk menampilkan kegiatan selesai -->
+                <section class="task-list" id="completedTaskList" aria-live="polite">
+                    <div class="empty-state">
+                        <div class="empty-icon" aria-hidden="true">🎯</div>
+                        <p class="empty-text">No completed tasks yet!<br>Start crushing your goals!</p>
+                    </div>
+                </section>
+
+                <!-- Button reset untuk menghapus semua kegiatan selesai -->
+                <div>
+                    <button class="btn btn-danger" id="resetBtn">
+                        🗑️ Reset Completed Tasks
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer Section dengan statistik -->
+        <footer>
+            <section class="stats" aria-label="Task statistics">
+                <div class="stat-item">
+                    <div class="stat-number" id="totalStat" aria-label="Total tasks">0</div>
+                    <div class="stat-label">Total Tasks</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="activeStat" aria-label="Active tasks">0</div>
+                    <div class="stat-label">Active</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="completedStat" aria-label="Completed tasks">0</div>
+                    <div class="stat-label">Completed</div>
+                </div>
+            </section>
+            <div class="footer-text">Made with People Pleasure | Stay Focused, Stay Productive!</div>
+        </footer>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
